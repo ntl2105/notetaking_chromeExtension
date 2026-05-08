@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Highlight Notes</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Page Details</h1>
+        <button id="openDashboard" type="button" title="Open dashboard">Dashboard</button>
+      </header>
+
+      <form id="pageForm">
+        <label>
+          Title
+          <input id="title" name="title" required>
+        </label>
+        <label>
+          URL
+          <input id="url" name="url" readonly>
+        </label>
+        <div class="grid">
+          <label>
+            Author
+            <input id="author" name="author">
+          </label>
+          <label>
+            Source
+            <input id="sourceName" name="sourceName">
+          </label>
+        </div>
+        <label>
+          Published date
+          <input id="publishedAt" name="publishedAt" type="date">
+        </label>
+        <div class="meta">
+          <span id="domain"></span>
+          <span id="updatedAt"></span>
+        </div>
+        <button class="primary" type="submit">Save Page</button>
+        <p id="status" role="status"></p>
+      </form>
+
+      <section>
+        <h2>Recent Highlights</h2>
+        <div id="highlights"></div>
+      </section>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

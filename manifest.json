@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Local Highlight Notes",
+  "description": "Save selected text, notes, page metadata, and timestamps locally.",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "contextMenus", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "image.png",
+    "32": "image.png",
+    "48": "image.png",
+    "128": "image.png"
+  },
+  "action": {
+    "default_title": "Highlight Notes",
+    "default_icon": {
+      "16": "image.png",
+      "32": "image.png",
+      "48": "image.png",
+      "128": "image.png"
+    }
+  },
+  "options_page": "src/dashboard/dashboard.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["src/shared/db.js", "src/shared/normalize.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "save-selected-text": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "MacCtrl+Shift+S"
+      },
+      "description": "Save selected text as a local note"
+    }
+  }
+}

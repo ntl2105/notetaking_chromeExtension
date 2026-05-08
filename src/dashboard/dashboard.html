@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Highlight Notes Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Highlight Notes</h1>
+          <p id="count"></p>
+        </div>
+        <div class="actions">
+          <button id="exportJson" type="button">Export JSON</button>
+          <button id="exportCsv" type="button">Export CSV</button>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <input id="search" type="search" placeholder="Search text, notes, title, URL, tags">
+        <select id="domainFilter">
+          <option value="">All domains</option>
+        </select>
+      </section>
+
+      <section id="records" class="records"></section>
+    </main>
+
+    <template id="recordTemplate">
+      <article class="record">
+        <div class="record-main">
+          <label>
+            Highlight
+            <textarea data-field="selectedText"></textarea>
+          </label>
+          <label>
+            Note
+            <textarea data-field="note"></textarea>
+          </label>
+          <label>
+            Tags
+            <input data-field="tags">
+          </label>
+        </div>
+        <aside>
+          <label>
+            Title
+            <input data-page-field="title">
+          </label>
+          <label>
+            URL
+            <input data-page-field="url" readonly>
+          </label>
+          <div class="grid">
+            <label>
+              Author
+              <input data-page-field="author">
+            </label>
+            <label>
+              Source
+              <input data-page-field="sourceName">
+            </label>
+          </div>
+          <p class="meta" data-meta></p>
+          <div class="record-actions">
+            <button data-save type="button">Save</button>
+            <button data-delete type="button">Delete</button>
+          </div>
+        </aside>
+      </article>
+    </template>
+
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
